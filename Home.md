@@ -4,7 +4,7 @@
 
 ![Ember Vale のプレイ画面。夕暮れの森を白いキツネが走る](https://github.com/Garashia/carol-engine/blob/main/docs/ember-vale.png?raw=true)
 
-**対象は Carol 0.2.0** です。C++17 の開発ツールとブラウザの Canvas 2D で、横スクロールゲームを作ります。サンプルの編集とプレイには AI の契約も npm も不要です。
+**対象は Carol 0.3.0** です。C++17 の開発ツールとブラウザの Canvas 2D で、横スクロールゲームを作ります。サンプルの編集とプレイには AI の契約も npm も不要です。
 
 ## まず遊ぶ
 
@@ -24,12 +24,24 @@ make -j4
 
 終了はターミナルで **Ctrl+C**。ポートが使用中なら `./carol serve 5173` で起動し、表示された URL を開きます。
 
+## AI と一緒に作るときは
+
+新規ジョブでは Gemini・ChatGPT・Claude の担当も順番も未定です。1工程ずつ自分で指名するか、最初の AI に分担案を頼みます。**AI Pipeline** で候補を選ぶと、編集と独立レビューの指名例をコピーできます。
+
+```sh
+./carol ai plan '落下しても結晶を保持する'
+./carol playtest checkpoint --json
+```
+
+上の2行は外部 AI を呼び出しません。1行目で未割り当ての状態を確認し、2行目でランタンからの復帰を検証します。プレイテストには Node.js 22 以降が必要です。
+
 ## 次に何を作りますか？
 
 | やりたいこと | 試せること |
 | --- | --- |
 | [キツネの動きを変える](https://github.com/Garashia/carol-engine/wiki/Stage-Editor) | 速度を 176 から 220 に変え、ジャンプの違いを比べる |
-| [3つのAIに仕事を渡す](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) | Gemini → ChatGPT → Claude を外部送信なしで一巡させる |
+| [プレイテストを実行する](https://github.com/Garashia/carol-engine/wiki/Playtest) | 落下とゴールを再現して、結晶数や死亡回数を確認する |
+| [担当を決める・交代する](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) | 実行結果を見てから次の仕事を決める。最初の AI に相談する |
 | [履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) | 失敗例を実装担当だけに伝え、レビューを独立させる |
 | [5言語の拡張を試す](https://github.com/Garashia/carol-engine/wiki/Extensions) | C++・Rust・Lua で動きを変え、Python・Go で制作を補助する |
 | [ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing) | 単体 HTML で渡すか、GitHub Pages で配信する |
@@ -45,6 +57,6 @@ make -j4
 ./carol serve
 ```
 
-Git 履歴と AI の作業記録は複製されません。AI を使う場合の初期コミットは [3つのAIに仕事を渡す](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) で行います。
+Git 履歴と AI の作業記録は複製されません。AI を使う場合は [分担ガイドの最初の手順](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) に沿って初期コミットを作ります。
 
 [ソースコード](https://github.com/Garashia/carol-engine)　·　[Canvas 2D API](https://github.com/Garashia/carol-engine/blob/main/docs/runtime.md)　·　[不具合を報告する](https://github.com/Garashia/carol-engine/issues)
