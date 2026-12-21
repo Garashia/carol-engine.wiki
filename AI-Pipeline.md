@@ -1,12 +1,12 @@
-## Gemini → ChatGPT → Claude を手動で一巡する
+## 仕事を見てから次の担当を決める
 
-ここでは「結晶を1個追加し、二重取得が起きないか調べる」という仕事を3人分、自分で順番に試します。`--manual` では Carol は外部 AI を起動しません。AI を使う手順はページの最後にあります。
+Carol 0.3.0 の新しいジョブでは、Gemini・ChatGPT・Claude の役割も順番も未定です。3者が各1工程を担当します。全員が編集でき、誰からでも独立レビューを始められます。0.2 で開始済みのジョブは元の分担を引き継ぎます。
 
-| 順番 | 標準の担当 | この実習で残すもの |
-| --- | --- | --- |
-| 1　Gemini | 配置と見た目 | 結晶を追加したシーンと変更点 |
-| 2　ChatGPT | ゲーム処理 | 取得処理の確認結果。必要に応じて修正 |
-| 3　Claude | 独立レビュー | 再現手順、観察結果、未確認事項。初回はゲームを編集できません |
+| 決め方 | 使うコマンド |
+| --- | --- |
+| 結果を見て1工程ずつ指名する | `ai run` の後に `ai assign` |
+| 最初の AI に分担案を頼む | `--lead` を付けて開始し、`ai proposal` で確認 |
+| 決まっている工程だけ並べる | `--step AI名 editまたはreview '作業内容'` を1〜3回指定 |
 
 ### 1　開始地点を作る
 
@@ -20,45 +20,43 @@ git commit -m "Start Moon Run"
 
 `git status --short` が空で、`.carol/` が Git の管理外になっている状態で始めます。以下のコマンドは、すべて **元のプロジェクト直下** で実行します。
 
-### 2　役割を決め、実際に渡す指示を読む
+### 2　最初の1工程を選ぶ
+
+ここでは、手動で「ランタンから復帰しても結晶が残るか」を検証します。`--manual` なら外部 AI を呼び出さずに試せます。
 
 ```sh
-./carol ai role gemini '足場の上に結晶を1個配置する'
-./carol ai role chatgpt '結晶の重複取得を防ぐ処理を確認し、必要なら直す'
-./carol ai role claude '取得、落下、リスタート時の挙動を独立に検証する'
-./carol ai scope gemini web/scene.json
-./carol ai scope chatgpt web/game.js web/engine.js
-task='結晶を1個増やし、1個につき1回だけ加点する'
-./carol ai plan "$task"
-./carol ai project claude "$task"
-./carol ai run "$task" --manual
+./carol ai run '落下しても取得済みの結晶を保持する' --manual
 ./carol ai status
 ```
 
-`plan` で全体の役割を、`project` で特定の担当に渡す初回の指示を確認できます。役割や編集範囲はジョブ開始時に固定されます。
+`phase` が `unassigned` なら指名待ちです。今回は Claude に先に検証を頼む例です。`review` ではゲームを変更できません。編集も任せるなら `edit` を選びます。
 
-### 3　1工程ずつ引き渡す
+```sh
+./carol ai assign claude review 'ランタン通過前後で結晶数を記録する'
+./carol ai prompt
+./carol ai status
+./carol playtest checkpoint --json
+```
 
-`ai status` の **worktree** を開きます。ここが今回の担当の作業場所です。**checkout** は Carol がコミットを組み立てる場所なので、そのままにします。
+プレイテストには Node.js 22 以降が必要です。標準の Ember Vale では、落下直前の `scoreBeforeFall` と復帰後の `score` がどちらも 4 なら結晶が残っています。結果の読み方は [プレイテストの仕様](https://github.com/Garashia/carol-engine/blob/main/docs/playtest.md) を参照してください。
 
-1. **Gemini 役**　`worktree/web/scene.json` で既存の `shard` を複製し、重複しない ID と新しい座標を指定します。`worktree` 直下の `REPORT.md` に変更点と未確認事項を書きます。
-2. 下の3コマンドを実行します。新しい `worktree` に変更済みのシーンがあることを確認します。
-3. **ChatGPT 役**　取得済みの結晶が再び加点される経路を調べます。修正不要なら、その根拠だけを新しい `REPORT.md` に書いて同じ3コマンドを実行します。
-4. **Claude 役**　先行報告を見ずに確認します。ゲームには手を加えず、最後の `REPORT.md` に結果を書き、`./carol ai resume --manual` と `./carol ai status` を実行します。完了後は `ai prompt` は不要です。
+### 3　結果を報告し、次の仕事を決める
+
+`ai status` の **worktree** が担当者の作業場所です。直下に **REPORT.md** を作り、変更点、実際に試した操作と結果、未確認事項を16 KiB以内で書きます。**checkout** は Carol がコミットを管理する場所なので直接編集しません。
 
 ```sh
 ./carol ai resume --manual
 ./carol ai status
-./carol ai prompt
 ```
 
-**報告の例**　1件 16 KiB 以内で、実際に確認したことだけを記録します。
+次の指名は結果を読んでから決めます。例えば以下のどちらか1つを実行します。
 
-```text
-変更　新しい結晶の ID と座標を記入
-確認　実行した操作、期待した結果、観察した結果を記入
-未確認　例として、タッチ操作での再現は未確認
-```
+- 結晶が消えた場合は `./carol ai assign gemini edit '復帰時に結晶数がリセットされる原因を調べて直す'`
+- 結晶が残った場合は `./carol ai assign chatgpt review '最初から遊び直した場合に取得数がゼロに戻るか調べる'`
+
+新しい `worktree` を確認し、作業・報告・再開を繰り返します。3工程目は残る1者に内容を指定します。先行する担当の報告は自動で渡りません。[必要な履歴だけ渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) ことができます。
+
+**途中で気が変わったら**　`manual` や `failed` で停止中に `ai assign` で指名し直せます。前の作業場所は残り、新担当は最後に確定したゲームから始めます。完了済みの担当は再指名できません。
 
 `phase` が `done` なら専用ブランチに3コミットが残ります。元のブランチへの取り込みは手動です。下の `1234` は `status` の実際のジョブ ID に置き換えます。
 
@@ -67,16 +65,25 @@ git diff --stat carol/ai-1234~3..carol/ai-1234
 git diff carol/ai-1234~3..carol/ai-1234 -- web/
 ```
 
-### 外部 AI に任せる場合
+### 最初の AI に相談する場合
 
-別のジョブで、認証済みの Antigravity CLI（Gemini を選択）、Codex CLI、Claude Code を使います。`./carol doctor` で実行ファイルの場所を確認できます。従来の Gemini CLI は `export CAROL_GEMINI_CLI=gemini` で選べます。
+ここからは別ジョブの例です。`--live` は外部サービスに指示やコードを送り、利用枠の消費や課金につながることがあります。認証済みの Antigravity CLI（Gemini）、Codex CLI（ChatGPT）、Claude Code を使います。`./carol doctor` で場所を確認できます。従来の Gemini CLI は `export CAROL_GEMINI_CLI=gemini` で選べます。
 
 ```sh
-./carol ai run '結晶の取得時に短い光の演出を加える' --live --revise
+./carol ai run '最後の結晶を拾ったときに門を光らせる' --lead gemini --live --pause
+./carol ai proposal
 ```
 
-- `--live` は外部サービスに指示やコードを送信でき、利用枠や料金が発生し得ます。通常は3回の呼び出しです。
-- `--revise` は Claude が初回報告を残した後、別の作業場所で修正する工程を1回追加します。コミット数は3件です。
+計画担当はゲームと共有情報を読み、`PLAN.txt` に1〜3工程を提案します。計画は実作業の3工程に含めません。計画を立てた AI 自身も作業できます。`proposed` で一度停止します。
+
+- **採用**　`./carol ai approve` で最初の担当の作業場所を準備します。
+- **変更**　`./carol ai assign chatgpt edit 'まず門の発光だけを作る'` のように指名すると案を破棄します。
+
+どちらも準備までです。`./carol ai prompt` を読んでから `./carol ai resume --live` で開始します。
+
+- `--pause` は事前に次の担当が決まっていても工程間で止めます。
+- `--revise` は各レビューの初回報告を保存した後で、同じ AI に修正を任せます。
+- `ai role` で保存した役割は `@saved` を指定したときだけ使用します。メモと編集範囲はジョブ開始時に固定されます。
 - `--push` を付けると各工程のコード、報告、親コミットを `origin` に送ります。公開リポジトリでは報告も読めるようになります。ゲームの配信は [ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing) を参照してください。
 
 [実行条件、失敗時の再開、マージ手順](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md)
