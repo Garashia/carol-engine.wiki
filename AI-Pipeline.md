@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/pipeline.md)
+
 ## 仕事を見てから次の担当を決める
 
 Carol 0.4.0 では、[ローカル LLM とクラウド API](https://github.com/Garashia/carol-engine/wiki/Providers)、組み込みのコーディング CLI の間で担当を自由に選べます。役割と順番は未定のまま始められます。0.2・0.3 の進行中のジョブは元の分担を引き継ぎます。
@@ -54,7 +56,7 @@ git commit -m "Start Moon Run"
 ./carol playtest checkpoint --json
 ```
 
-プレイテストには Node.js 22 以降が必要です。標準の Ember Vale では、落下直前の `scoreBeforeFall` と復帰後の `score` がどちらも 4 なら結晶が残っています。結果の読み方は [プレイテストの仕様](https://github.com/Garashia/carol-engine/blob/main/docs/playtest.md) を参照してください。
+プレイテストには Node.js 22 以降が必要です。標準の Ember Vale では、落下直前の `scoreBeforeFall` と復帰後の `score` がどちらも 4 なら結晶が残っています。結果の読み方は [プレイテストの仕様](https://github.com/Garashia/carol-engine/blob/main/docs/ja/playtest.md) を参照してください。
 
 ### 3　結果を報告し、次の仕事を決める
 
@@ -102,8 +104,8 @@ git diff carol/ai-1234~3..carol/ai-1234 -- web/
 - `ai role` で保存した役割は `@saved` を指定したときだけ使用します。メモと編集範囲はジョブ開始時に固定されます。
 - `--push` を付けると各工程のコード、報告、親コミットを `origin` に送ります。公開リポジトリでは報告も読めるようになります。ゲームの配信は [ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing) を参照してください。
 
-[実行条件、失敗時の再開、マージ手順](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md)
+[実行条件、失敗時の再開、マージ手順](https://github.com/Garashia/carol-engine/blob/main/docs/ja/pipeline.md)
 
 ---
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[次へ　履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[次へ　履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory)
