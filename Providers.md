@@ -1,8 +1,10 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/providers.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/providers.md)
+
 ## ローカル LLM とクラウド API をつなぐ
 
 Carol 0.4.0 では、モデルに名前を付けておき、ジョブごとに役割を決められます。接続先は C++ の開発ツールが管理します。公開するゲームに API キーは必要ありません。
 
-[各サーバーの起動方法、モデルの選び方、認証とトラブル対処](https://github.com/Garashia/carol-engine/blob/main/docs/providers.md)
+[各サーバーの起動方法、モデルの選び方、認証とトラブル対処](https://github.com/Garashia/carol-engine/blob/main/docs/ja/providers.md)
 
 ### 1　自分の PC で1モデルだけ使う
 
@@ -69,7 +71,7 @@ HTTP サーバーが OpenAI 互換の Chat Completions に対応していれば 
 | `gemini-api` | Gemini generateContent | `GEMINI_API_KEY` |
 | `claude-api` | Claude Messages | `ANTHROPIC_API_KEY` |
 
-設定先は `.carol/providers.json` です。キー本体をここやシーンに書かないでください。クラウドの `provider test` や `--live` には課金や利用枠の消費が伴う場合があります。Mistral などの HTTPS 互換 API は [接続ガイド](https://github.com/Garashia/carol-engine/blob/main/docs/providers.md) の `openai-compatible` を参照してください。
+設定先は `.carol/providers.json` です。キー本体をここやシーンに書かないでください。クラウドの `provider test` や `--live` には課金や利用枠の消費が伴う場合があります。Mistral などの HTTPS 互換 API は [接続ガイド](https://github.com/Garashia/carol-engine/blob/main/docs/ja/providers.md) の `openai-compatible` を参照してください。
 
 ### どこまで任せられるか
 
@@ -77,4 +79,4 @@ HTTP 接続では、依頼や担当用メモと `web/scene.json` を送信しま
 
 ソースも調べたい場合は、組み込み名 `chatgpt`（Codex CLI）、`gemini`（Antigravity CLI または Gemini CLI）、`claude`（Claude Code）を使えます。ローカル限定を外したジョブでは、API とこれらの CLI を順番に組み合わせられます。
 
-[分担と交代](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)　·　[履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory)　·　[最初の起動](https://github.com/Garashia/carol-engine/wiki)
+[分担と交代](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)　·　[履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory)　·　[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)
