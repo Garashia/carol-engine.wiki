@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/editor.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/editor.md)
+
 ## 最初の実験　同じ助走で、どこまで届く？
 
 標準ステージ **Ember Vale** の同じ足場から、右を押しながらジャンプします。最初は速度だけ、次はジャンプ力だけを変えると、どの調整が効いたのかを見分けられます。
@@ -56,8 +58,8 @@ game play.
 
 **保存競合が出たら**、プロジェクト名のメニューで **Export scene.json** を選んで編集内容を退避します。再読み込みして差を確認し、必要な変更を反映します。シーン検査に通っても、足場に届くかはプレイで確かめてください。
 
-[操作とショートカット](https://github.com/Garashia/carol-engine/blob/main/docs/editor.md)　·　[最小シーンの JSON とゲームコード](https://github.com/Garashia/carol-engine/blob/main/docs/runtime.md)
+[操作とショートカット](https://github.com/Garashia/carol-engine/blob/main/docs/ja/editor.md)　·　[最小シーンの JSON とゲームコード](https://github.com/Garashia/carol-engine/blob/main/docs/ja/runtime.md)
 
 ---
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[次へ　3つのAIに仕事を渡す](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[次へ　3つのAIに仕事を渡す](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)
