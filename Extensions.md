@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/extensions.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/extensions.md)
+
 ## キツネの動きを変える拡張と、制作を助けるツール
 
 最初は1つずつ試すと、どの変更がプレイ感に効いたかを確かめやすくなります。以下はすべてプロジェクト直下で実行します。`./carol doctor` で関連コマンドの場所を調べられます。
@@ -65,8 +67,8 @@ npm install --no-save --ignore-scripts fengari-web@0.1.4
 - **Lua**　`return function(frame, dt) ... end` の形で更新処理を返します。
 - **素材やプラグインを含めて配るとき**　`./carol build` を使い、`dist/` の内容を確認します。制作中の Python・Go スクリプトはゲームには入りません。
 
-[全コマンドと WebAssembly の項目番号](https://github.com/Garashia/carol-engine/blob/main/docs/extensions.md)　·　[ゲームループと物理演算](https://github.com/Garashia/carol-engine/blob/main/docs/runtime.md)
+[全コマンドと WebAssembly の項目番号](https://github.com/Garashia/carol-engine/blob/main/docs/ja/extensions.md)　·　[ゲームループと物理演算](https://github.com/Garashia/carol-engine/blob/main/docs/ja/runtime.md)
 
 ---
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[次へ　ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[次へ　ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing)
