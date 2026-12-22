@@ -1,14 +1,16 @@
-## Carol Engine 日本語ガイド
+**English** · [日本語](https://github.com/Garashia/carol-engine/wiki/Japanese)
 
-白いキツネで最初の穴を飛び越えてみましょう。次に、同じ場所で走る速さを変えてみてください。Carol では、画面の **Inspector**、Smalltalk 風の **Workspace**、ターミナルのどこからでも同じシーンを編集できます。
+[Manual](https://github.com/Garashia/carol-engine/blob/main/docs/README.md) · [Getting started](https://github.com/Garashia/carol-engine/blob/main/docs/getting-started.md) · [CLI reference](https://github.com/Garashia/carol-engine/blob/main/docs/cli.md)
 
-![Ember Vale のプレイ画面。夕暮れの森を白いキツネが走る](https://github.com/Garashia/carol-engine/blob/main/docs/ember-vale.png?raw=true)
+## Start with Ember Vale
 
-**対象は Carol 0.4.0** です。C++17 の開発ツールとブラウザの Canvas 2D で、横スクロールゲームを作ります。サンプルの編集とプレイには AI の契約も npm も不要です。
+Run through a forest as a white fox. Jump over the first gap, change the fox’s speed, and try again. In **Carol 0.4.0**, you can edit the same Canvas 2D scene in the **Inspector**, the Smalltalk-inspired **Workspace**, or your terminal.
 
-## まず遊ぶ
+![A white fox runs through the forest at dusk in Ember Vale](https://github.com/Garashia/carol-engine/blob/main/docs/ember-vale.png?raw=true)
 
-Linux、macOS、Windows の WSL2 で、Git、C++17 対応コンパイラ、GNU Make を用意します。以下はターミナルで実行します。
+## Play the sample
+
+On Linux, macOS, or Windows with WSL2, install Git, a C++17 compiler, and GNU Make. You can play and edit without npm or an AI account.
 
 ```sh
 git clone https://github.com/Garashia/carol-engine.git
@@ -18,47 +20,15 @@ make -j4
 ./carol serve
 ```
 
-1. `Project OK` が出たら、サーバーを起動したままブラウザで **http://127.0.0.1:4173/** を開きます。
-2. **Play** を押して、**← →** で移動、**Space** でジャンプ。右端に光る門がゴールです。結晶は全8個。全部集めずにゴールすることもできます。
-3. ランタンに触れてから穴に落ちてみましょう。結晶を持ったままランタンから再開できます。**Esc** で編集に戻ります。
+1. Look for `Project OK` and the server URL. Leave the terminal open and visit [the editor](http://127.0.0.1:4173/).
+2. Press **Play**. Run with **←** and **→**, then jump with **Space**. Head for the glowing gate on the right. You can finish without collecting all eight crystals.
+3. Pass the lantern and fall into the next gap. You’ll return to the lantern with your crystals. Press **Esc** to edit again.
 
-終了はターミナルで **Ctrl+C**。ポートが使用中なら `./carol serve 5173` で起動し、表示された URL を開きます。
+Press **Ctrl+C** in the terminal to stop the server. If the port is busy, start it with `./carol serve 5173` and open the URL it prints.
 
-## 物体に仕掛けを付ける
+## Make a copy before editing
 
-ランタンを通るとキツネが高く跳べるようにしてみましょう。**Scene** でランタン（`camp`）を選び、**Inspector → On activate → Add action** から **Jump** を追加します。対象は `fox`、値は `460` にします。
-
-「いつ」「どの物体に」「何をするか」を、きっかけになるランタンにまとめて書けます。プレイ中はブラウザの中で動きます。
-
-[仕掛けの作り方を画面とコマンドで試す](https://github.com/Garashia/carol-engine/wiki/Behaviors)　·　[設計の考え方と調査資料](https://github.com/Garashia/carol-engine/blob/main/docs/design.md)
-
-## AI と一緒に作るときは
-
-[ローカル LLM とクラウド API](https://github.com/Garashia/carol-engine/wiki/Providers)、コーディング用 CLI を組み合わせられます。役割と順番は未定で始まり、`--stages 1` で1モデルだけでも完結します。1工程ずつ自分で指名するか、最初の AI に分担案を頼みます。**AI Pipeline** で候補を選ぶと、編集と独立レビューの指名例をコピーできます。
-
-```sh
-./carol ai plan '落下しても結晶を保持する'
-./carol playtest checkpoint --json
-```
-
-上の2行は外部 AI を呼び出しません。1行目で未割り当ての状態を確認し、2行目でランタンからの復帰を検証します。プレイテストには Node.js 22 以降が必要です。
-
-## 次に何を作りますか？
-
-| やりたいこと | 試せること |
-| --- | --- |
-| [キツネの動きを変える](https://github.com/Garashia/carol-engine/wiki/Stage-Editor) | 速度を 176 から 220 に変え、ジャンプの違いを比べる |
-| [物体に仕掛けを付ける](https://github.com/Garashia/carol-engine/wiki/Behaviors) | 特定の結晶を拾うと門が現れるようにする |
-| [プレイテストを実行する](https://github.com/Garashia/carol-engine/wiki/Playtest) | 落下とゴールを再現して、結晶数や死亡回数を確認する |
-| [ローカル LLM と API をつなぐ](https://github.com/Garashia/carol-engine/wiki/Providers) | Ollama や LM Studio、GPT・Gemini・Claude の API を登録する |
-| [担当を決める・交代する](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) | 実行結果を見てから次の仕事を決める。最初の AI に相談する |
-| [履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) | 失敗例を実装担当だけに伝え、レビューを独立させる |
-| [5言語の拡張を試す](https://github.com/Garashia/carol-engine/wiki/Extensions) | C++・Rust・Lua で動きを変え、Python・Go で制作を補助する |
-| [ゲームを公開する](https://github.com/Garashia/carol-engine/wiki/Publishing) | 単体 HTML で渡すか、GitHub Pages で配信する |
-
-## 自分のゲームを始める
-
-元のサンプルを残すには、編集を始める前にプロジェクト直下で次を実行します。すでに編集した場合は、その時点のシーンが複製されます。
+Run these commands from the project root after stopping the server. Choose a directory that doesn’t exist yet. Carol copies the scene saved on disk, including any uncommitted edits. Git history and AI job records stay in the original project.
 
 ```sh
 ./carol new ../moon-run
@@ -67,6 +37,34 @@ make -j4
 ./carol serve
 ```
 
-Git 履歴と AI の作業記録は複製されません。AI を使う場合は [分担ガイドの最初の手順](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) に沿って初期コミットを作ります。
+## Give the fox a boost
 
-[ソースコード](https://github.com/Garashia/carol-engine)　·　[Canvas 2D API](https://github.com/Garashia/carol-engine/blob/main/docs/runtime.md)　·　[不具合を報告する](https://github.com/Garashia/carol-engine/issues)
+Search for `camp` in **Scene** and select **Waystone**. Choose **Inspector → On activate → ＋ Add action → Jump · #fox**. The jump speed defaults to `460`. Press **Play** and compare jumps before and after passing the lantern. Use **Esc** and **Save** to keep the behavior.
+
+The lantern stores the trigger, the target, and the effect. The browser runs the action locally. [Try the same change from the CLI](https://github.com/Garashia/carol-engine/blob/main/docs/behaviors.md) or [read the design notes](https://github.com/Garashia/carol-engine/blob/main/docs/design.md).
+
+## Work with AI
+
+Choose local models, cloud APIs, or coding CLIs for each job. Roles start unassigned. Pick one stage at a time, ask the first model for a plan, or use `--stages 1` for a single stage. When working in a fresh copy, [create a first Git commit](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md#1-assign-one-stage-at-a-time) before starting a job.
+
+The commands below preview a task and test the original checkpoint route without calling a model. Run them in the unmodified `carol-engine` directory. The playtest needs Node.js 22 or later.
+
+```sh
+./carol ai plan 'Keep collected crystals after a fall'
+./carol playtest checkpoint --json
+```
+
+## Choose a guide
+
+| Goal | Try it |
+| --- | --- |
+| [Edit a level](https://github.com/Garashia/carol-engine/blob/main/docs/editor.md) | Change running speed from 176 to 220 and compare landing points. |
+| [Add behaviors](https://github.com/Garashia/carol-engine/blob/main/docs/behaviors.md) | Make a gate appear when the fox collects a particular crystal. |
+| [Run a playtest](https://github.com/Garashia/carol-engine/blob/main/docs/playtest.md) | Replay a fall or a winning run and compare the results. |
+| [Connect models](https://github.com/Garashia/carol-engine/blob/main/docs/providers.md) | Configure Ollama, LM Studio, or cloud APIs for GPT, Gemini, and Claude. |
+| [Assign work](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md) | Choose the next task after reviewing the previous result. |
+| [Share context](https://github.com/Garashia/carol-engine/blob/main/docs/memory.md) | Give an editor a past failure report while keeping a review independent. |
+| [Use extensions](https://github.com/Garashia/carol-engine/blob/main/docs/extensions.md) | Write gameplay in C++, Rust, or Lua and build tools in Python or Go. |
+| [Export or publish](https://github.com/Garashia/carol-engine/blob/main/docs/publish.md) | Share a single HTML file or publish the game on GitHub Pages. |
+
+[Source code](https://github.com/Garashia/carol-engine) · [Canvas 2D API](https://github.com/Garashia/carol-engine/blob/main/docs/runtime.md) · [Contributing](https://github.com/Garashia/carol-engine/blob/main/docs/CONTRIBUTING.md) · [Report an issue](https://github.com/Garashia/carol-engine/issues)
