@@ -1,12 +1,28 @@
 ## 仕事を見てから次の担当を決める
 
-Carol 0.3.0 の新しいジョブでは、Gemini・ChatGPT・Claude の役割も順番も未定です。3者が各1工程を担当します。全員が編集でき、誰からでも独立レビューを始められます。0.2 で開始済みのジョブは元の分担を引き継ぎます。
+Carol 0.4.0 では、[ローカル LLM とクラウド API](https://github.com/Garashia/carol-engine/wiki/Providers)、組み込みのコーディング CLI の間で担当を自由に選べます。役割と順番は未定のまま始められます。0.2・0.3 の進行中のジョブは元の分担を引き継ぎます。
+
+### 1モデルだけで試すには
+
+Ollama などを `local-fox` として[登録](https://github.com/Garashia/carol-engine/wiki/Providers)し、下の初期設定を済ませてから、次の例を試せます。
+
+```sh
+./carol ai run '結晶を見つけやすくする' --local-only --stages 1 --manual
+./carol ai assign local-fox edit '最初の結晶を取ったときにピンクの粒子を出す'
+./carol ai prompt
+```
+
+内容を確認して `./carol ai resume --live` で実行します。HTTP モデルはシーンを読み、既存の物体に対する部分変更を返します。ソースの編集やテスト実行はコーディング CLI で行えます。
+
+### 複数の担当に渡すには
+
+`--stages N` で工程数を決めます。各登録名は本作業に1回ずつ使えます。`--local-only` はモデルの候補をループバック接続に限定します。省略時の工程数は3つで、ローカル限定で候補が3つ未満ならその候補数です。以降は別のジョブを始める例です。
 
 | 決め方 | 使うコマンド |
 | --- | --- |
 | 結果を見て1工程ずつ指名する | `ai run` の後に `ai assign` |
 | 最初の AI に分担案を頼む | `--lead` を付けて開始し、`ai proposal` で確認 |
-| 決まっている工程だけ並べる | `--step AI名 editまたはreview '作業内容'` を1〜3回指定 |
+| 決まっている工程だけ並べる | `--step AI名 editまたはreview '作業内容'` を工程数まで指定 |
 
 ### 1　開始地点を作る
 
@@ -54,11 +70,11 @@ git commit -m "Start Moon Run"
 - 結晶が消えた場合は `./carol ai assign gemini edit '復帰時に結晶数がリセットされる原因を調べて直す'`
 - 結晶が残った場合は `./carol ai assign chatgpt review '最初から遊び直した場合に取得数がゼロに戻るか調べる'`
 
-新しい `worktree` を確認し、作業・報告・再開を繰り返します。3工程目は残る1者に内容を指定します。先行する担当の報告は自動で渡りません。[必要な履歴だけ渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) ことができます。
+新しい `worktree` を確認し、作業・報告・再開を繰り返します。3工程目も未使用の候補から指名します。先行する担当の報告は自動で渡りません。[必要な履歴だけ渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) ことができます。
 
 **途中で気が変わったら**　`manual` や `failed` で停止中に `ai assign` で指名し直せます。前の作業場所は残り、新担当は最後に確定したゲームから始めます。完了済みの担当は再指名できません。
 
-`phase` が `done` なら専用ブランチに3コミットが残ります。元のブランチへの取り込みは手動です。下の `1234` は `status` の実際のジョブ ID に置き換えます。
+`phase` が `done` なら専用ブランチに工程数と同じ数のコミットが残ります。元のブランチへの取り込みは手動です。下の `1234` は `status` の実際のジョブ ID に、`~3` の 3 は完了した工程数に置き換えます。
 
 ```sh
 git diff --stat carol/ai-1234~3..carol/ai-1234
@@ -74,7 +90,7 @@ git diff carol/ai-1234~3..carol/ai-1234 -- web/
 ./carol ai proposal
 ```
 
-計画担当はゲームと共有情報を読み、`PLAN.txt` に1〜3工程を提案します。計画は実作業の3工程に含めません。計画を立てた AI 自身も作業できます。`proposed` で一度停止します。
+計画担当はゲームと共有情報を読み、`PLAN.txt` に指定した工程数までの分担を提案します。計画は実作業の工程数に含めません。計画を立てた AI 自身も作業できます。`proposed` で一度停止します。
 
 - **採用**　`./carol ai approve` で最初の担当の作業場所を準備します。
 - **変更**　`./carol ai assign chatgpt edit 'まず門の発光だけを作る'` のように指名すると案を破棄します。
