@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/playtest.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/playtest.md)
+
 ## 落下とゴールをコマンドで再現する
 
 白いキツネが結晶を4個集めた直後に落ちたとき、復帰後も4個持っているでしょうか。Carol 0.3.0 の `playtest` では、付属ゲーム **Ember Vale** に同じタイミングで移動とジャンプの入力を送り、結果を確認できます。
@@ -49,4 +51,4 @@ git diff HEAD carol/ai-1234 -- web/
 - 入力は標準ステージ用です。足場や結晶を動かすと、遊べるシーンでも失敗する場合があります。ジャンプ位置と期待値は [tests/playtest.mjs](https://github.com/Garashia/carol-engine/blob/main/tests/playtest.mjs) で調整します。
 - 実際の描画、音、プラグイン、端末の操作感は検証しません。`./carol serve` を起動し、[エディター](https://github.com/Garashia/carol-engine/wiki/Stage-Editor) の **Play** で確認してください。
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[プレイテストの仕様](https://github.com/Garashia/carol-engine/blob/main/docs/playtest.md)　·　[AI の分担と交代](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[プレイテストの仕様](https://github.com/Garashia/carol-engine/blob/main/docs/ja/playtest.md)　·　[AI の分担と交代](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline)
