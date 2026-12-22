@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/behaviors.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/behaviors.md)
+
 ## ランタンを通るとジャンプが高くなる
 
 Carol 0.4.0 では、仕掛けを動かす物体に、いつ、どの対象に、何が起きるかを書きます。実行中に AI を呼び出す必要はありません。
@@ -44,4 +46,4 @@ Carol 0.4.0 では、仕掛けを動かす物体に、いつ、どの対象に�
 
 1イベントにつき1～8個のアクションを順番に実行します。`burst` は粒子、`tone` は音、`enabled` は表示と衝突、`speed` と `jump` はプレイヤーの動きを変えます。
 
-[全アクションと数値範囲](https://github.com/Garashia/carol-engine/blob/main/docs/behaviors.md)　·　[htmx から取り入れた考え方](https://github.com/Garashia/carol-engine/blob/main/docs/design.md)　·　[プレイテスト](https://github.com/Garashia/carol-engine/wiki/Playtest)　·　[最初の起動](https://github.com/Garashia/carol-engine/wiki)
+[全アクションと数値範囲](https://github.com/Garashia/carol-engine/blob/main/docs/ja/behaviors.md)　·　[htmx から取り入れた考え方](https://github.com/Garashia/carol-engine/blob/main/docs/ja/design.md)　·　[プレイテスト](https://github.com/Garashia/carol-engine/wiki/Playtest)　·　[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)
