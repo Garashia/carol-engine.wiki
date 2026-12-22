@@ -4,7 +4,7 @@
 
 ![Ember Vale のプレイ画面。夕暮れの森を白いキツネが走る](https://github.com/Garashia/carol-engine/blob/main/docs/ember-vale.png?raw=true)
 
-**対象は Carol 0.3.0** です。C++17 の開発ツールとブラウザの Canvas 2D で、横スクロールゲームを作ります。サンプルの編集とプレイには AI の契約も npm も不要です。
+**対象は Carol 0.4.0** です。C++17 の開発ツールとブラウザの Canvas 2D で、横スクロールゲームを作ります。サンプルの編集とプレイには AI の契約も npm も不要です。
 
 ## まず遊ぶ
 
@@ -24,9 +24,17 @@ make -j4
 
 終了はターミナルで **Ctrl+C**。ポートが使用中なら `./carol serve 5173` で起動し、表示された URL を開きます。
 
+## 物体に仕掛けを付ける
+
+ランタンを通るとキツネが高く跳べるようにしてみましょう。**Scene** でランタン（`camp`）を選び、**Inspector → On activate → Add action** から **Jump** を追加します。対象は `fox`、値は `460` にします。
+
+「いつ」「どの物体に」「何をするか」を、きっかけになるランタンにまとめて書けます。プレイ中はブラウザの中で動きます。
+
+[仕掛けの作り方を画面とコマンドで試す](https://github.com/Garashia/carol-engine/wiki/Behaviors)　·　[設計の考え方と調査資料](https://github.com/Garashia/carol-engine/blob/main/docs/design.md)
+
 ## AI と一緒に作るときは
 
-新規ジョブでは Gemini・ChatGPT・Claude の担当も順番も未定です。1工程ずつ自分で指名するか、最初の AI に分担案を頼みます。**AI Pipeline** で候補を選ぶと、編集と独立レビューの指名例をコピーできます。
+[ローカル LLM とクラウド API](https://github.com/Garashia/carol-engine/wiki/Providers)、コーディング用 CLI を組み合わせられます。役割と順番は未定で始まり、`--stages 1` で1モデルだけでも完結します。1工程ずつ自分で指名するか、最初の AI に分担案を頼みます。**AI Pipeline** で候補を選ぶと、編集と独立レビューの指名例をコピーできます。
 
 ```sh
 ./carol ai plan '落下しても結晶を保持する'
@@ -40,7 +48,9 @@ make -j4
 | やりたいこと | 試せること |
 | --- | --- |
 | [キツネの動きを変える](https://github.com/Garashia/carol-engine/wiki/Stage-Editor) | 速度を 176 から 220 に変え、ジャンプの違いを比べる |
+| [物体に仕掛けを付ける](https://github.com/Garashia/carol-engine/wiki/Behaviors) | 特定の結晶を拾うと門が現れるようにする |
 | [プレイテストを実行する](https://github.com/Garashia/carol-engine/wiki/Playtest) | 落下とゴールを再現して、結晶数や死亡回数を確認する |
+| [ローカル LLM と API をつなぐ](https://github.com/Garashia/carol-engine/wiki/Providers) | Ollama や LM Studio、GPT・Gemini・Claude の API を登録する |
 | [担当を決める・交代する](https://github.com/Garashia/carol-engine/wiki/AI-Pipeline) | 実行結果を見てから次の仕事を決める。最初の AI に相談する |
 | [履歴を選んで渡す](https://github.com/Garashia/carol-engine/wiki/AI-Memory) | 失敗例を実装担当だけに伝え、レビューを独立させる |
 | [5言語の拡張を試す](https://github.com/Garashia/carol-engine/wiki/Extensions) | C++・Rust・Lua で動きを変え、Python・Go で制作を補助する |
