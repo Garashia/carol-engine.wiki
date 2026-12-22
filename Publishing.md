@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/publish.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/publish.md)
+
 ## 作ったゲームを人に渡す
 
 **エンジンの公開と、ゲームの配信は別々に選べます。** 友人にサンプルを1本渡す場合、ゲーム専用の GitHub リポジトリを用意する必要はありません。
@@ -57,7 +59,7 @@ Carol で公開済みの配信先を更新する例です。まず `--public` �
 ./carol publish PLAYER/ember-vale --public --update
 ```
 
-前回の配信物から削除したファイルは、更新後の最新版からも消えます。Git の過去の履歴には残ります。初回公開が途中で止まった場合は、リポジトリの有無と配信済みの内容を確認してから [更新と復旧の手順](https://github.com/Garashia/carol-engine/blob/main/docs/publish.md) を開いてください。
+前回の配信物から削除したファイルは、更新後の最新版からも消えます。Git の過去の履歴には残ります。初回公開が途中で止まった場合は、リポジトリの有無と配信済みの内容を確認してから [更新と復旧の手順](https://github.com/Garashia/carol-engine/blob/main/docs/ja/publish.md) を開いてください。
 
 ### よくあるつまずき
 
@@ -69,4 +71,4 @@ Carol で公開済みの配信先を更新する例です。まず `--public` �
 
 ---
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[もう一度ステージを編集する](https://github.com/Garashia/carol-engine/wiki/Stage-Editor)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[もう一度ステージを編集する](https://github.com/Garashia/carol-engine/wiki/Stage-Editor)
