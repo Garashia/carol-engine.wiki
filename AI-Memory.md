@@ -1,3 +1,5 @@
+[English guide](https://github.com/Garashia/carol-engine/blob/main/docs/memory.md) · **日本語** · [日本語 Wiki 目次](https://github.com/Garashia/carol-engine/wiki/Japanese) · [日本語マニュアル](https://github.com/Garashia/carol-engine/blob/main/docs/ja/memory.md)
+
 ## コードは引き継ぎ、判断の履歴は選んで渡す
 
 例として「最後の結晶で音を1回だけ鳴らす」という仕様を全員に渡し、以前の二重再生の原因は ChatGPT が編集するときだけ知らせます。以下の例は AI の起動前に試せます。
@@ -28,17 +30,17 @@ task='最後の結晶の演出を点検する'
 | 全員宛ての設計判断 | ○ | — | — | — |
 | 前の担当の報告全文 | — | — | — | — |
 
-保存した情報から担当に必要な部分を取り出す処理を **射影** と呼びます。Carol 0.3.0 では、どの AI でも `review` のときは `decision` と `failure` を省きます。計画担当の `--lead` には共有仕様と全員宛ての `task`・`interface` を渡します。共通の依頼文に原因を書けば、そこからは伝わります。
+保存した情報から担当に必要な部分を取り出す処理を **射影** と呼びます。Carol 0.4.0 では、どの AI でも `review` のときは `decision` と `failure` を省きます。計画担当の `--lead` には共有仕様と全員宛ての `task`・`interface` を渡します。共通の依頼文に原因を書けば、そこからは伝わります。
 
 メモと編集範囲はジョブの開始時点で固定します。担当を入れ替えても、個別メモは元の宛先に残ります。`ai project` は次のジョブに使う設定のプレビューです。進行中の指示は `./carol ai prompt` で確認します。
 
 - **共有仕様**　`vision`、`rules`、`interfaces` は `set` で上書きします。空にする例は `./carol ai memory clear rules` です。
-- **個別メモ**　`task`、`interface`、`decision`、`failure` に宛先を付けます。`list` に出る番号を指定して `./carol ai memory remove 2` のように削除します。実習用メモも削除まで残ります。
+- **個別メモ**　`task`、`interface`、`decision`、`failure` に宛先を付けます。組み込みの AI 名に加え、ローカル LLM やクラウド API の登録名も指定できます。`list` に出る番号を指定して `./carol ai memory remove 2` のように削除します。実習用メモも削除まで残ります。
 - **編集範囲**　`./carol ai scope gemini web/scene.json web/assets/` はそのファイルとフォルダ配下の変更を受け付けます。`./carol ai scope gemini --reset` で既定に戻せます。読み取れるゲームの範囲は共通です。
 
 ### 履歴を1件だけ開示する
 
-担当が作業場所の直下に `REQUEST.txt` を置くと、Carol は `waiting` で停止します。要請は各担当の初回に1回、4 KiB 以内です。独立レビューの担当は先に独立した見立てを残すため、同時に `REPORT.md` も提出します。
+HTTP 接続のモデルは自分から履歴を要求できません。コーディング CLI や手動の担当が作業場所の直下に `REQUEST.txt` を置くと、Carol は `waiting` で停止します。要請は各担当の初回に1回、4 KiB 以内です。独立レビューの担当は先に独立した見立てを残すため、同時に `REPORT.md` も提出します。
 
 **1.** 元のプロジェクトで要請と候補を確認します。`1234` はジョブ ID の例です。
 
@@ -72,8 +74,8 @@ task='最後の結晶の演出を点検する'
 
 各担当の作業場所には、Git 管理下の `web/` と `extensions/` を履歴1件の別リポジトリとして用意します。**OS のアクセス権は変わりません。** 外部 CLI の権限を確認し、秘密情報を入れないでください。
 
-[メモの種別・上限・保存形式](https://github.com/Garashia/carol-engine/blob/main/docs/memory.md)　·　[停止時の対処と再開](https://github.com/Garashia/carol-engine/blob/main/docs/pipeline.md)
+[メモの種別・上限・保存形式](https://github.com/Garashia/carol-engine/blob/main/docs/ja/memory.md)　·　[停止時の対処と再開](https://github.com/Garashia/carol-engine/blob/main/docs/ja/pipeline.md)
 
 ---
 
-[最初の起動](https://github.com/Garashia/carol-engine/wiki)　·　[次へ　5言語の拡張を試す](https://github.com/Garashia/carol-engine/wiki/Extensions)
+[最初の起動](https://github.com/Garashia/carol-engine/wiki/Japanese)　·　[次へ　5言語の拡張を試す](https://github.com/Garashia/carol-engine/wiki/Extensions)
